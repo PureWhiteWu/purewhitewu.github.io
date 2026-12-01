@@ -121,8 +121,8 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/go/">go</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/go/">go</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/asm/">asm</category>
       <pubDate>Thu, 29 Apr 2021 06:10:44 GMT</pubDate>
       <content:encoded>
@@ -137,8 +137,8 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/go/">go</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/go/">go</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/asm/">asm</category>
       <pubDate>Tue, 09 Mar 2021 09:24:55 GMT</pubDate>
       <content:encoded>
@@ -155,8 +155,8 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/go/">go</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/go/">go</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/asm/">asm</category>
       <pubDate>Wed, 06 Jan 2021 07:41:29 GMT</pubDate>
       <content:encoded>
@@ -171,8 +171,8 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/go/">go</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/go/">go</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <pubDate>Mon, 21 Dec 2020 05:54:15 GMT</pubDate>
       <content:encoded>
         <![CDATA[<h1 id="视频"><a href="#视频" class="headerlink" title="视频"></a>视频</h1><p><a href="https://www.bilibili.com/video/BV1UZ4y1g7ju">https://www.bilibili.com/video/BV1UZ4y1g7ju</a></p><h1 id="PPT-下载"><a href="#PPT-下载" class="headerlink" title="PPT 下载"></a>PPT 下载</h1><p>链接: <a href="https://pan.baidu.com/s/1w8TKFZcFbAi-ug26pzkxug">https://pan.baidu.com/s/1w8TKFZcFbAi-ug26pzkxug</a>  密码: vvbh</p><p>解压密码：purewhite.io</p>]]>
@@ -190,8 +190,8 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/go/">go</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/go/">go</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <pubDate>Wed, 14 Oct 2020 08:26:00 GMT</pubDate>
       <content:encoded>
         <![CDATA[<blockquote><p>有多少人工就有多少智能。——鲁迅</p></blockquote><h1 id="缘起"><a href="#缘起" class="headerlink" title="缘起"></a>缘起</h1><p>众所周知，字节跳动内部主要使用 Thrift，为了更好地掌控生成代码，我们用 Go 自己实现了 Thrift 代码生成工具。</p><p>而我们的故(shi)事(gu)，正是由一次重构开始……</p><span id="more"></span><p>在一次平淡无奇的重构发版后，正当我拎着电脑包往外冲心里已经盘算好了回去之后要拿出我熟练度 30W 的至臻 KDA 卡莎大杀四方时，业务方拉住了我，告诉我他们在用了新版的生成代码后，性能下降了10%。</p><p>内心 os：What？？？你们是不是有其它逻辑变更？<del>我写的代码怎么可能有 bug</del> 逻辑一模一样的生成代码怎么可能会有性能差异？</p><p>好吧，为了避免突然哪一天账号已停用，我还是耐心地问了业务方一个问题：</p><img src="https://static.purewhite.io/uPic/2020-10-14/QpVggz-image-20201014151957346.png!webp_90" width="30%" alt="能重现吗？" style="margin: 0 auto;"/><p>于是在一通如此这般地各种标准对齐、环境对齐等等一通操作（此处省略 2^10^10 字）后，我们终于搞清楚了状况：</p><p><strong>重构后的生成代码比重构之前，在该业务方的 idl 上，性能真的要差 10%！</strong></p><p>What？？？虽然重构过生成代码，但是新的生成代码无论从语义上还是实现上都是（几乎）和旧的一致的，怎么可能性能会差？？？</p><p>好吧，为了发扬我大 IG 不加班的光辉传统，我们决定直接十五投就完事——把生成代码 revert 回旧版的。好了，问题解决。（第二天，HR：小吴啊，财务室工资结一下）。</p><img src="https://static.purewhite.io/uPic/2020-10-14/CjPx3x-image-20201014152156510.png!webp_90" width="30%" style="margin: 0 auto;"/><h1 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h1><p>先附上我们用来讲解生成代码的 IDL：</p><figure class="highlight thrift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">Example</span> </span>&#123;</span><br><span class="line">    <span class="number">1</span>: <span class="type">list</span>&lt;<span class="type">list</span>&lt;<span class="type">i64</span>&gt;&gt; data1,</span><br><span class="line">    <span class="number">2</span>: <span class="type">map</span>&lt;<span class="type">i64</span>, <span class="type">list</span>&lt;<span class="type">byte</span>&gt;&gt; data2,</span><br><span class="line">    <span class="number">3</span>: <span class="type">list</span>&lt;<span class="type">map</span>&lt;<span class="type">i64</span>, <span class="type">byte</span>&gt;&gt; data3,</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">service</span> <span class="title">Serialize</span> </span>&#123;</span><br><span class="line">    Example Method (<span class="number">1</span>: Example req),</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p>首先，对比一下新旧生成代码（由于代码较多，就不直接贴在文章中了）。</p><p>旧代码：<a href="https://gist.github.com/PureWhiteWu/bdd28734ab1f675bb7b73ecf0c57e994">https://gist.github.com/PureWhiteWu/bdd28734ab1f675bb7b73ecf0c57e994</a></p><p>新代码：<a href="https://gist.github.com/PureWhiteWu/63ac02ee613695213fe9eac4e22493ba">https://gist.github.com/PureWhiteWu/63ac02ee613695213fe9eac4e22493ba</a></p><p>可以看到，新旧生成代码，在编解码逻辑上是完全等价的！不过旧代码采用了局部变量，新代码是直接用的对应结构体的字段。我们怀疑是不是这里的差异导致的（这可能会导致计算 offset 的开销），于是生成了汇编进行比较（由于汇编较大，不直接贴了，有兴趣的同学建议自行生成一下看一下），发现确实是多了一条 MOVQ 语句用来计算偏移量！</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">MOVQ&quot;&quot;.p+144(SP), AX</span><br></pre></td></tr></table></figure><p>看来罪魁祸首好像找到了？不过又感觉哪儿不太对，毕竟现代 CPU 都是有多级流水线的，就多这么一条 MOVQ 语句，对于多级流水线架构的 CPU 来说，性能差距再怎么不可能导致 10% 这么大，特别是尽管这个语句是在 for 循环中的，但是在总的执行的指令占比中也没有 10% 这么多。</p><img src="https://static.purewhite.io/uPic/2020-10-14/4lXjbo-image-20201014153941394.png!webp_90" width="30%" style="margin: 0 auto;"/><p>为了验证我们的疑问，我们改了一版生成代码，改为了和原先生成的一样使用临时变量，发现确实去掉了这条语句后，性能没有任何变化。也就是说，性能的问题并不是这个间接寻址导致的。</p><p>随后，根据生成代码的汇编差异，我们提出了许多猜想，花了大量时间进行验证，但是均不是性能变差的原因（此处过于心酸略过不表）。</p><img src="https://static.purewhite.io/uPic/2020-10-14/CijHWI-1602576741958_a607b2f22c9eaad1d2fa15f240e3d7f9.png!webp_90" width="30%" style="margin: 0 auto;"/><p>最终，我们定位到了是由于在新的生成代码中，相比旧版本的生成代码，在返回错误的时候会额外包装一下：</p><figure class="highlight go"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> err := ...; err != <span class="literal">nil</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> thrift.PrependError(fmt.Sprintf(<span class="string">&quot;%T read field x &#x27;xxx&#x27; error: &quot;</span>, p), err)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p>而旧版本的生成代码是直接返回的错误：</p><figure class="highlight go"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> err := ...; err != <span class="literal">nil</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> err</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p>虽然这些只是在发生错误的时候才会调用到，在正常流程中不会用到，但是生成的汇编代码中这段逻辑占了相当大的比例：</p><img src="https://static.purewhite.io/uPic/2020-10-14/5xpCC2-1602577065517_13324d0f6a7ef6f60f4eb96f78b4d23d.png!webp_90" width="70%" style="margin: 0 auto;"/><p>而 Go 的编译器并没有帮我们重排这些指令，导致在真正运行的时候，L1 cache miss 大大提高，极大地降低了性能，参考如下实验结果：</p><p><img src="https://static.purewhite.io/uPic/2020-10-14/ZuyUfz-image-20201014154039859.png!webp_90" alt="Old" loading="lazy"></p><p><img src="https://static.purewhite.io/uPic/2020-10-14/GkGorr-image-20201014154055511.png!webp_90" alt="New" loading="lazy"></p><p>针对这种编译器太弱智导致的问题，只能上人工智能来解决了——有多少人工就有多少智能。</p><img src="https://static.purewhite.io/uPic/2020-10-14/OOtOtc-1602577689777_491ea856ccc372c98bbd3b7b83ecf03f.png!webp_90" width="30%" style="margin: 0 auto;"/><p>既然编译器不会自动做指令重排，那就我们来帮编译器干这事，改造完成后的生成代码见：<a href="https://gist.github.com/PureWhiteWu/296f2bdac6051e4052a68c2bb1de1c07">https://gist.github.com/PureWhiteWu/296f2bdac6051e4052a68c2bb1de1c07</a></p><p>比较关键的方法是，我们在所有原先<code>return thrift.PrependError</code>的地方，都改为了<code>goto XXXError</code>，如下：</p><figure class="highlight go"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">func</span> <span class="params">(p *Example)</span></span> Read(iprot thrift.TProtocol) <span class="type">error</span> &#123;</span><br><span class="line"><span class="keyword">var</span> err <span class="type">error</span></span><br><span class="line"><span class="keyword">var</span> fieldTypeId thrift.TType</span><br><span class="line"><span class="keyword">var</span> fieldId <span class="type">int16</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> _, err = iprot.ReadStructBegin(); err != <span class="literal">nil</span> &#123;</span><br><span class="line"><span class="keyword">goto</span> ReadStructBeginError</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> &#123;</span><br><span class="line">_, fieldTypeId, fieldId, err = iprot.ReadFieldBegin()</span><br><span class="line"><span class="keyword">if</span> err != <span class="literal">nil</span> &#123;</span><br><span class="line"><span class="keyword">goto</span> ReadFieldBeginError</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">if</span> fieldTypeId == thrift.STOP &#123;</span><br><span class="line"><span class="keyword">break</span></span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">switch</span> fieldId &#123;</span><br><span class="line"><span class="keyword">case</span> <span class="number">1</span>:</span><br><span class="line"><span class="keyword">if</span> fieldTypeId == thrift.LIST &#123;</span><br><span class="line"><span class="keyword">if</span> err := p.ReadField1(iprot); err != <span class="literal">nil</span> &#123;</span><br><span class="line"><span class="keyword">goto</span> ReadFieldError</span><br><span class="line">&#125;</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line"><span class="keyword">if</span> err := iprot.Skip(fieldTypeId); err != <span class="literal">nil</span> &#123;</span><br><span class="line"><span class="keyword">goto</span> SkipFieldError</span><br><span class="line">&#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">case</span> <span class="number">2</span>:</span><br><span class="line"><span class="keyword">if</span> fieldTypeId == thrift.MAP &#123;</span><br><span class="line"><span class="keyword">if</span> err := p.ReadField2(iprot); err != <span class="literal">nil</span> &#123;</span><br><span class="line"><span class="keyword">goto</span> ReadFieldError</span><br><span class="line">&#125;</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line"><span class="keyword">if</span> err := iprot.Skip(fieldTypeId); err != <span class="literal">nil</span> &#123;</span><br><span class="line"><span class="keyword">goto</span> SkipFieldError</span><br><span class="line">&#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">case</span> <span class="number">3</span>:</span><br><span class="line"><span class="keyword">if</span> fieldTypeId == thrift.LIST &#123;</span><br><span class="line"><span class="keyword">if</span> err := p.ReadField3(iprot); err != <span class="literal">nil</span> &#123;</span><br><span class="line"><span class="keyword">goto</span> ReadFieldError</span><br><span class="line">&#125;</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line"><span class="keyword">if</span> err := iprot.Skip(fieldTypeId); err != <span class="literal">nil</span> &#123;</span><br><span class="line"><span class="keyword">goto</span> SkipFieldError</span><br><span class="line">&#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">default</span>:</span><br><span class="line"><span class="keyword">if</span> err := iprot.Skip(fieldTypeId); err != <span class="literal">nil</span> &#123;</span><br><span class="line"><span class="keyword">goto</span> SkipFieldError</span><br><span class="line">&#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> err := iprot.ReadFieldEnd(); err != <span class="literal">nil</span> &#123;</span><br><span class="line"><span class="keyword">goto</span> ReadFieldEndError</span><br><span class="line">&#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">if</span> err := iprot.ReadStructEnd(); err != <span class="literal">nil</span> &#123;</span><br><span class="line"><span class="keyword">goto</span> ReadStructEndError</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">return</span> <span class="literal">nil</span></span><br><span class="line">ReadStructBeginError:</span><br><span class="line"><span class="keyword">return</span> thrift.PrependError(fmt.Sprintf(<span class="string">&quot;%T read struct begin error: &quot;</span>, p), err)</span><br><span class="line">ReadFieldBeginError:</span><br><span class="line"><span class="keyword">return</span> thrift.PrependError(fmt.Sprintf(<span class="string">&quot;%T read field %d begin error: &quot;</span>, p, fieldId), err)</span><br><span class="line">ReadFieldError:</span><br><span class="line"><span class="keyword">return</span> thrift.PrependError(fmt.Sprintf(<span class="string">&quot;%T read field %d &#x27;%s&#x27; error: &quot;</span>, p, fieldId, fieldIDToName_Example[fieldId]), err)</span><br><span class="line">SkipFieldError:</span><br><span class="line"><span class="keyword">return</span> thrift.PrependError(fmt.Sprintf(<span class="string">&quot;%T field %d skip type %d error: &quot;</span>, p, fieldId, fieldTypeId), err)</span><br><span class="line">ReadFieldEndError:</span><br><span class="line"><span class="keyword">return</span> thrift.PrependError(fmt.Sprintf(<span class="string">&quot;%T read field end error&quot;</span>, p), err)</span><br><span class="line">ReadStructEndError:</span><br><span class="line"><span class="keyword">return</span> thrift.PrependError(fmt.Sprintf(<span class="string">&quot;%T read struct end error: &quot;</span>, p), err)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p>通过这种方式，使得我们正常流程中，如果判断 err 出错的情况之下，不再有之前的一大段处理的指令，而仅仅是变成了一条简单的 jmp 指令；而对应的错误处理逻辑，则尽可能放在正常流程 return 之后，使得尽可能减少 cpu load 指令的次数并降低 L1 icache miss；同时，使得所有的错误处理的逻辑在最终的汇编中只会出现一次，而不是出现多次。</p><p>这里必须吐槽一波，Go 编译器有时候会“贴心”地帮你把这些代码挪回到上面，但是由于只会出现一次而其它错误处理的地方都会直接 jmp，所以问题也不大，后续可以考虑试一下把这些逻辑扔到一个独立的函数中并标记 noinline 是否可以再度提高性能（使得在主流程中完全不出现）。</p><p>经过这个调整，perf 的性能明显好了很多，并且可能比旧版本更优：</p><p><img src="https://static.purewhite.io/uPic/2020-10-14/g4d2ua-image-20201014154314334.png!webp_90" alt="Newer" loading="lazy"></p><h1 id="The-End"><a href="#The-End" class="headerlink" title="The End"></a>The End</h1><p>至此，这个问题算是搞明白了，在这个过程中，最大的收获是：<del>Go 编译器竟然如此的弱智</del> 人工指令重排竟然能带来如此之大的提升。</p><p>谨以此文分享我们的经验，希望能够抛砖引玉，为性能优化提出一个新的思路，毕竟鲁迅曾说过：</p><img src="https://static.purewhite.io/uPic/2020-10-14/gz7Udp-1602579503413_8c994f7473789b1c81ac17040fd9aa1f.png!webp_90" width="40%" style="margin: 0 auto;"/>]]>
@@ -208,8 +208,8 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/go/">go</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/go/">go</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/sync/">sync</category>
       <category domain="https://www.purewhite.io/tags/map/">map</category>
       <category domain="https://www.purewhite.io/tags/memory-leak/">memory leak</category>
@@ -226,8 +226,8 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/go/">go</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/go/">go</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/asm/">asm</category>
       <pubDate>Tue, 30 Jun 2020 03:05:51 GMT</pubDate>
       <content:encoded>
@@ -244,8 +244,8 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/go/">go</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/go/">go</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/asm/">asm</category>
       <pubDate>Thu, 28 Nov 2019 14:00:43 GMT</pubDate>
       <content:encoded>
@@ -260,8 +260,8 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/%E9%9A%8F%E7%AC%94/">随笔</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/%E9%9A%8F%E7%AC%94/">随笔</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/git/">git</category>
       <pubDate>Wed, 06 Nov 2019 09:09:25 GMT</pubDate>
       <content:encoded>
@@ -276,8 +276,8 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/%E5%90%8E%E7%AB%AF/">后端</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/%E9%9A%8F%E7%AC%94/">随笔</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/%E5%BC%80%E6%BA%90/">开源</category>
       <pubDate>Mon, 23 Sep 2019 06:14:02 GMT</pubDate>
       <content:encoded>
@@ -292,8 +292,8 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/go/">go</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/go/">go</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/asm/">asm</category>
       <pubDate>Tue, 02 Apr 2019 05:32:28 GMT</pubDate>
       <content:encoded>
@@ -308,8 +308,8 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/go/">go</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/go/">go</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <pubDate>Mon, 01 Apr 2019 12:42:37 GMT</pubDate>
       <content:encoded>
         <![CDATA[<p>最近在golang的邮件列表中看到了一篇关于GC如何处理<code>unsafe.Pointer</code>的讨论，觉得应当记录一下。</p><span id="more"></span><hr><p>问题1：如果一个对象只被<code>unsafe.Pointer</code>所指向，那么这个对象会被回收么？</p><p>回答1：不会。如果<code>unsafe.Pointer</code>指向了一个对象，那么go的GC会知道有这个对象，并且不会释放这个对象的内存。</p><p>但是注意，有一个例外：如果这个对象的内存是在go外被分配的（比如<code>C.malloc</code>），那么以上的规则不生效。</p><hr><p>问题2：如果这个对象内部也有一些指针，那么GC会如何处理这些指针？</p><p>回答2：如果这个对象是在go内部分配的，那么GC也会遍历这些指针（也就是不会被释放）。</p><hr><p>问题3：如果在以上两个问题中，对象都不会被释放，那么GC是怎么处理的？<code>unsafe.Pointer</code>会存对象的类型信息么？</p><p>回答3：不会存类型信息，但是如果对象是在go中申请的，那么在对应的内存中是会存有类型信息的；如果没有类型信息，那么GC会采用非常保守的策略：遍历整个对象，只要其中有8bit的值是合法的内存地址（在栈范围内，或者在堆上），就认为是指针，不会进行回收。</p><hr><p>问题4：有没有一种情况<code>unsafe.Pointer</code>会变成非法的（野指针）？</p><p>回答4：在go中，只要<code>unsafe.Pointer</code>有一刻是合法的，并且它的值没有修改，那么go会保证它在整个程序的生命周期中都是合法的。在<code>unsafe.Pointer</code>和<code>unsafe.Pointer</code>间的赋值一定是安全的，但是间接的赋值（比如同过uintptr）可能是非法的，因为uintptr不被认为持有了对象。</p><hr><p>go会忽视所有非go分配的对象（比如C.malloc），所以如果在C中有一个指针指向的地址包含了go的对象，那么必须保证这个指针在go中也被一个对象存储下来。</p><p><a href="https://groups.google.com/d/msg/golang-nuts/yNis7bQG_rY/yaJFoSx1hgIJ">原文</a></p>]]>
@@ -324,8 +324,8 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/go/">go</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/go/">go</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/asm/">asm</category>
       <pubDate>Thu, 28 Mar 2019 13:01:18 GMT</pubDate>
       <content:encoded>
@@ -340,8 +340,8 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/go/">go</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/go/">go</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/asm/">asm</category>
       <pubDate>Sun, 24 Mar 2019 16:22:51 GMT</pubDate>
       <content:encoded>
@@ -407,10 +407,10 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/kubernetes/">kubernetes</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
-      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/docker/">docker</category>
       <category domain="https://www.purewhite.io/tags/linux/">linux</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
+      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/%E8%BF%90%E7%BB%B4/">运维</category>
       <category domain="https://www.purewhite.io/tags/kubernetes/">kubernetes</category>
       <category domain="https://www.purewhite.io/tags/Service-Mesh/">Service Mesh</category>
@@ -495,10 +495,10 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/kubernetes/">kubernetes</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
-      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/docker/">docker</category>
       <category domain="https://www.purewhite.io/tags/linux/">linux</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
+      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/%E8%BF%90%E7%BB%B4/">运维</category>
       <category domain="https://www.purewhite.io/tags/kubernetes/">kubernetes</category>
       <pubDate>Wed, 17 Jan 2018 04:49:30 GMT</pubDate>
@@ -515,10 +515,10 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/kubernetes/">kubernetes</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
-      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/docker/">docker</category>
       <category domain="https://www.purewhite.io/tags/linux/">linux</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
+      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/%E8%BF%90%E7%BB%B4/">运维</category>
       <category domain="https://www.purewhite.io/tags/kubernetes/">kubernetes</category>
       <pubDate>Wed, 17 Jan 2018 03:25:15 GMT</pubDate>
@@ -540,10 +540,10 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/kubernetes/">kubernetes</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
-      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/docker/">docker</category>
       <category domain="https://www.purewhite.io/tags/linux/">linux</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
+      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/%E8%BF%90%E7%BB%B4/">运维</category>
       <category domain="https://www.purewhite.io/tags/kubernetes/">kubernetes</category>
       <pubDate>Mon, 08 Jan 2018 08:01:50 GMT</pubDate>
@@ -560,10 +560,10 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/kubernetes/">kubernetes</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
-      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/docker/">docker</category>
       <category domain="https://www.purewhite.io/tags/linux/">linux</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
+      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/%E8%BF%90%E7%BB%B4/">运维</category>
       <category domain="https://www.purewhite.io/tags/kubernetes/">kubernetes</category>
       <pubDate>Thu, 28 Dec 2017 08:56:45 GMT</pubDate>
@@ -587,10 +587,10 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/kubernetes/">kubernetes</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
-      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/docker/">docker</category>
       <category domain="https://www.purewhite.io/tags/linux/">linux</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
+      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/%E8%BF%90%E7%BB%B4/">运维</category>
       <category domain="https://www.purewhite.io/tags/kubernetes/">kubernetes</category>
       <pubDate>Thu, 28 Dec 2017 07:50:20 GMT</pubDate>
@@ -606,10 +606,10 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/kubernetes/">kubernetes</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
-      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/docker/">docker</category>
       <category domain="https://www.purewhite.io/tags/linux/">linux</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
+      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/%E8%BF%90%E7%BB%B4/">运维</category>
       <category domain="https://www.purewhite.io/tags/kubernetes/">kubernetes</category>
       <pubDate>Mon, 25 Dec 2017 03:04:48 GMT</pubDate>
@@ -625,10 +625,10 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/kubernetes/">kubernetes</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
-      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/docker/">docker</category>
       <category domain="https://www.purewhite.io/tags/linux/">linux</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
+      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/%E8%BF%90%E7%BB%B4/">运维</category>
       <category domain="https://www.purewhite.io/tags/kubernetes/">kubernetes</category>
       <pubDate>Fri, 22 Dec 2017 16:52:22 GMT</pubDate>
@@ -644,10 +644,10 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/kubernetes/">kubernetes</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
-      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/docker/">docker</category>
       <category domain="https://www.purewhite.io/tags/linux/">linux</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
+      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/%E8%BF%90%E7%BB%B4/">运维</category>
       <category domain="https://www.purewhite.io/tags/kubernetes/">kubernetes</category>
       <pubDate>Fri, 22 Dec 2017 15:44:37 GMT</pubDate>
@@ -663,10 +663,10 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/kubernetes/">kubernetes</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
-      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/docker/">docker</category>
       <category domain="https://www.purewhite.io/tags/linux/">linux</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
+      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/%E8%BF%90%E7%BB%B4/">运维</category>
       <category domain="https://www.purewhite.io/tags/kubernetes/">kubernetes</category>
       <pubDate>Fri, 22 Dec 2017 09:43:49 GMT</pubDate>
@@ -682,10 +682,10 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/kubernetes/">kubernetes</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
-      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/docker/">docker</category>
       <category domain="https://www.purewhite.io/tags/linux/">linux</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
+      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/%E8%BF%90%E7%BB%B4/">运维</category>
       <category domain="https://www.purewhite.io/tags/kubernetes/">kubernetes</category>
       <pubDate>Fri, 22 Dec 2017 05:51:13 GMT</pubDate>
@@ -716,10 +716,10 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/kubernetes/">kubernetes</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
-      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/docker/">docker</category>
       <category domain="https://www.purewhite.io/tags/linux/">linux</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
+      <category domain="https://www.purewhite.io/tags/%E6%9E%B6%E6%9E%84/">架构</category>
       <category domain="https://www.purewhite.io/tags/%E8%BF%90%E7%BB%B4/">运维</category>
       <category domain="https://www.purewhite.io/tags/kubernetes/">kubernetes</category>
       <pubDate>Sun, 17 Dec 2017 09:22:34 GMT</pubDate>
@@ -858,8 +858,8 @@
       </description>
       <author>Pure White</author>
       <category domain="https://www.purewhite.io/categories/python/">python</category>
-      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/linux/">linux</category>
+      <category domain="https://www.purewhite.io/tags/%E5%90%8E%E7%AB%AF/">后端</category>
       <category domain="https://www.purewhite.io/tags/python/">python</category>
       <category domain="https://www.purewhite.io/tags/django/">django</category>
       <pubDate>Sun, 07 May 2017 22:12:27 GMT</pubDate>
